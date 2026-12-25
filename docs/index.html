@@ -1,1 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jarvis 4.0 documentation</title>
+<meta name="claude:search" content="Documentation website for the Jarvis 4.0 desktop voice assistant. Covers installation on Windows and macOS, voice commands, the face and gesture lock, phone control and troubleshooting.">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f7fb;--ink:#0d2033;--dim:#4a6076;--line:#cbd9e6;--panel:#fff;--cy:#006e96;--code:#e4eef6;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#06121f;--ink:#e2f1fb;--dim:#93adc4;--line:#1b3852;--panel:#0b1d30;--cy:#38d5ff;--code:#102941;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#06121f;--ink:#e2f1fb;--dim:#93adc4;--line:#1b3852;--panel:#0b1d30;--cy:#38d5ff;--code:#102941;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 4rem)}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.65 "IBM Plex Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Chakra Petch",system-ui,sans-serif;line-height:1.15}
+h1{font-size:clamp(2.4rem,7vw,4.2rem);margin:0 0 .6rem}
+h2{font-size:1.7rem;margin:0 0 1rem}
+h3{font-size:1.1rem;margin:1.5rem 0 .3rem}
+a{color:var(--cy)}
+a:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
+.wrap{max-width:68rem;margin:auto;padding:0 1.25rem;display:grid;grid-template-columns:12rem minmax(0,1fr);gap:3rem}
+nav{position:sticky;top:env(safe-area-inset-top,0px);align-self:start;padding:2rem 0}
+nav a{display:block;padding:.35rem .8rem;border-left:2px solid var(--line);text-decoration:none;color:var(--dim)}
+nav a:hover,nav a.on{border-color:var(--cy);color:var(--ink)}
+header{display:flex;align-items:center;justify-content:space-between;gap:2rem;padding:3.5rem 0}
+header p{font-size:1.15rem;color:var(--dim);max-width:30rem}
+.core{flex:none;width:11rem;aspect-ratio:1;border-radius:50%;border:2px solid var(--cy);display:grid;place-items:center;position:relative}
+.core::before,.core::after{content:"";position:absolute;border-radius:50%}
+.core::before{inset:12px;border:10px dashed var(--cy);opacity:.5;animation:turn 30s linear infinite}
+.core::after{inset:52px;background:var(--cy);box-shadow:0 0 36px var(--cy)}
+@keyframes turn{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.core::before{animation:none}html{scroll-behavior:auto}}
+section{padding:2.5rem 0;border-top:1px solid var(--line)}
+code,pre{font-family:ui-monospace,Consolas,monospace;background:var(--code);border-radius:4px}
+code{padding:.1em .35em;font-size:.9em;overflow-wrap:anywhere}
+pre{padding:1rem;overflow-x:auto;border-left:3px solid var(--cy)}
+pre code{padding:0;overflow-wrap:normal}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--panel)}
+th,td{text-align:left;padding:.65rem .9rem;border-bottom:1px solid var(--line);vertical-align:top}
+details{background:var(--panel);border:1px solid var(--line);padding:.8rem 1rem;margin:.6rem 0;border-radius:6px}
+summary{cursor:pointer;font-weight:600}
+.gh{display:inline-block;padding:.55rem 1rem;border:1px solid var(--cy);border-radius:6px;text-decoration:none;font-weight:600}
+footer{padding:2rem 0;color:var(--dim);border-top:1px solid var(--line)}
+@media(max-width:760px){
+.wrap{display:block}
+nav{display:flex;overflow-x:auto;gap:.3rem;padding:.6rem 0;background:var(--bg);z-index:5;border-bottom:1px solid var(--line)}
+nav a{white-space:nowrap;border-left:0;border-bottom:2px solid transparent}
+header{flex-direction:column-reverse;align-items:flex-start;padding:2rem 0}
+.core{width:8rem}.core::after{inset:38px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="Sections">
+<a href="#download">Download</a><a href="#install">Install</a><a href="#features">Features</a><a href="#voice">Voice</a><a href="#lock">Face lock</a><a href="#phone">Phone control</a><a href="#files">Project files</a><a href="#help">Troubleshooting</a><a href="https://github.com/rabisonshakya234-oss/Jarvis-4.0-" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+</nav>
+<main>
+<header>
+<div>
+<h1>Jarvis 4.0</h1>
+<p>A desktop voice assistant that listens, talks back and helps run your computer, built in Python on the Google Gemini Live API.</p>
+<p><a href="#install">Install Jarvis</a></p>
+<p><a class="gh" href="https://github.com/rabisonshakya234-oss/Jarvis-4.0-" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> View on GitHub</a></p>
+</div>
+<div class="core" aria-hidden="true"></div>
+</header>
+
+<section id="download">
+<h2>Download</h2>
+<p>To download the Jarvis installation software for Windows or macOS, visit the <a href="https://github.com/rabisonshakya234-oss/Jarvis-4.0-/releases" target="_blank" rel="noopener">GitHub releases page</a>.</p>
+<div class="scroll"><table>
+<tr><th>Computer</th><th>File</th><th>What it is</th></tr>
+<tr><td>Windows</td><td><code>Jarvis.exe</code></td><td>Launcher. Keep it next to <code>main.py</code> in the project folder.</td></tr>
+<tr><td>Intel Mac</td><td><code>Jarvis_4.0_Intel.pkg</code></td><td>Installer that adds Jarvis to Applications</td></tr>
+<tr><td>Apple Silicon Mac (M1 or newer)</td><td><code>Jarvis_4.0_AppleSilicon.pkg</code></td><td>Installer that adds Jarvis to Applications</td></tr>
+<tr><td>Intel Mac</td><td><code>.dmg</code></td><td>Disk image, available on the GitHub page</td></tr>
+<tr><td>Apple Silicon Mac</td><td><code>.dmg</code></td><td>Disk image, available on the GitHub page</td></tr>
+</table></div>
+<p>All of these need Python 3.12. A <code>.dmg</code> is a macOS disk image that usually holds an app to drag into Applications, while a <code>.pkg</code> is an installer that walks you through setup. Neither runs on Windows, and <code>.exe</code> files do not run directly on macOS.</p>
+</section>
+
+<section id="install">
+<h2>Install</h2>
+<p>You need Python 3.12, a microphone, speakers, an internet connection and a Gemini API key. A camera is needed for face unlock.</p>
+<h3>Windows and Linux</h3>
+<p>Open a terminal in the <code>Jarvis 4.0 Updated</code> folder.</p>
+<pre><code>python setup.py
+python run_with_skin.py</code></pre>
+<p>Use <code>python main.py</code> instead for the original blue hologram head.</p>
+<h3>macOS</h3>
+<ol>
+<li>Install Python 3.12 from python.org.</li>
+<li>Run the installer for your chip: <code>Intel</code> or <code>AppleSilicon</code>.</li>
+<li>If macOS blocks it, open System Settings, Privacy &amp; Security, then choose Open Anyway.</li>
+<li>Open Jarvis from Applications. The first start downloads its packages.</li>
+</ol>
+<h3>Desktop shortcut on Windows</h3>
+<p>Start with <code>run_with_skin.py</code>, then select “Create desktop shortcut” in the app.</p>
+</section>
+
+<section id="features">
+<h2>Features</h2>
+<div class="scroll"><table>
+<tr><th>Area</th><th>What Jarvis can do</th></tr>
+<tr><td>Computer control</td><td>Open apps, change settings, manage files and control the browser</td></tr>
+<tr><td>Information</td><td>Search the web, check weather and flights, watch system health</td></tr>
+<tr><td>Daily tasks</td><td>Set reminders, send messages, read files and help with code</td></tr>
+<tr><td>Vision</td><td>Look at your screen or webcam</td></tr>
+<tr><td>Memory</td><td>Remember facts and preferences between sessions</td></tr>
+<tr><td>Characters</td><td>Boy or girl 3D head, with skin and hair through <code>run_with_skin.py</code></td></tr>
+</table></div>
+</section>
+
+<section id="voice">
+<h2>Voice commands</h2>
+<p>Once Jarvis is listening, speak naturally. For example:</p>
+<ul>
+<li>“Open Chrome.”</li>
+<li>“What’s the weather today?”</li>
+<li>“Remind me at 6 pm to study.”</li>
+</ul>
+<h3>Open Jarvis by saying “Hey Jarvis”</h3>
+<pre><code>python run_with_skin.py --listen
+python run_with_skin.py --install-startup</code></pre>
+<p>The first command listens now. The second sets up listening at every login on Windows.</p>
+</section>
+
+<section id="lock">
+<h2>Face and gesture lock</h2>
+<p>Enroll your face and record a finger-count gesture:</p>
+<pre><code>python jarvis_lock.py --setup</code></pre>
+<p>Use <code>--reenroll</code> to replace the face or <code>--disable</code> to turn the lock off. This is a light privacy layer, not strong security, and starting <code>main.py</code> directly skips it.</p>
+</section>
+
+<section id="phone">
+<h2>Phone control</h2>
+<ol>
+<li>Connect your phone to the same network as the computer.</li>
+<li>Select “Remote Control” in Jarvis and scan the QR code.</li>
+<li>If your browser warns about the certificate, check that the address is your own computer before accepting.</li>
+</ol>
+<p>The dashboard normally uses port 8000. Use it only on a network you trust.</p>
+</section>
+
+<section id="files">
+<h2>Project files</h2>
+<div class="scroll"><table>
+<tr><th>Path</th><th>Contents</th></tr>
+<tr><td><code>main.py</code>, <code>ui.py</code></td><td>Main program and desktop interface</td></tr>
+<tr><td><code>actions/</code></td><td>Built-in skills</td></tr>
+<tr><td><code>plugins/</code></td><td>Add-on skills, including face unlock</td></tr>
+<tr><td><code>core/</code></td><td>Voice, avatar and internals</td></tr>
+<tr><td><code>dashboard/</code></td><td>Phone control web page and server</td></tr>
+<tr><td><code>config/</code>, <code>memory/</code></td><td>API key, certificates, saved memory and face data</td></tr>
+</table></div>
+<p>Before sharing the project, remove your API key, certificates, face data, saved memory and any hidden <code>.git</code> folder.</p>
+</section>
+
+<section id="help">
+<h2>Troubleshooting</h2>
+<details><summary>The shortcut does nothing</summary><p>Run <code>python run_with_skin.py</code> in a terminal and read the error.</p></details>
+<details><summary>Jarvis does not answer my voice</summary><p>Check the selected microphone, your internet connection and your API key.</p></details>
+<details><summary>The head is blue</summary><p>Jarvis was started with <code>main.py</code>. Start it with <code>run_with_skin.py</code>.</p></details>
+<details><summary>My phone cannot connect</summary><p>Check both devices are on one network and your firewall allows Jarvis.</p></details>
+</section>
+
+<footer>Jarvis is based on MARK LIV by FatihMakes. Read the project’s LICENSE file before reusing or publishing it.<br><a href="https://github.com/rabisonshakya234-oss/Jarvis-4.0-" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> rabisonshakya234-oss/Jarvis-4.0-</a></footer>
+</main>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/fontawesome.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/brands.min.js"></script>
+<script>
+const links=[...document.querySelectorAll('nav a[href^="#"]')];
+const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-20% 0px -70% 0px'});
+document.querySelectorAll('section').forEach(s=>seen.observe(s));
+</script>
+</body>
+</html>
 
